@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#013624" />
+    <meta name="description" content="Enter Aurora Atelier, the creative studio of Aurora Jewel Studio." />
+    <title>Aurora Atelier — Aurora Jewel Studio</title>
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/assets/feather-poise-clean.png" />
+    <link rel="stylesheet" href="/styles.css?v=21" />
+  </head>
+  <body>
+    <main class="landing">
+      <header class="landing__header">
+        <a class="landing__brand" href="/" aria-label="Aurora Jewel Studio home">
+          <img src="/assets/logo-light.svg" alt="Aurora Jewel Studio" />
+        </a>
+      </header>
+      <section class="landing__content" aria-labelledby="landing-title">
+        <h1 class="landing__title" id="landing-title">
+          <span>Aurora</span>
+          <span>Atelier</span>
+        </h1>
+        <div class="landing__action">
+          <div class="landing__loading" id="landing-loading" role="status" aria-hidden="true">
+            <span>Loading Experience</span>
+            <span class="landing__progress" aria-hidden="true"><span></span></span>
+          </div>
+          <button class="landing__button" id="start-experience" type="button">Start Experience</button>
+        </div>
+      </section>
+      <section class="experience" id="experience" aria-labelledby="experience-title" aria-hidden="true" hidden>
+        <div class="experience__backdrop" aria-hidden="true">
+          <img src="/assets/feather-poise-clean.png" alt="" />
+        </div>
+        <div class="experience__content">
+          <div class="experience__image">
+            <img src="/assets/feather-poise-clean.png" alt="Silver feather brooch with a blue gemstone, worn on a black jacket" />
+          </div>
+          <h1 class="experience__title" id="experience-title"><span>Your Personal</span><span>Experience</span></h1>
+        </div>
+        <p class="experience__scroll">Scroll to explore</p>
+        <span class="experience__scroll-mark" aria-hidden="true"></span>
+      </section>
+      <div class="transition-curtain" id="transition-curtain" aria-hidden="true" hidden></div>
+    </main>
+    <script src="/experience.js?v=6" defer></script>
+  </body>
+</html>

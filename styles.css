@@ -1,0 +1,410 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  background: #013624;
+  color: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.landing {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  place-items: center;
+  padding: 9rem 1.5rem 3rem;
+  background: #013624;
+  color: #fff;
+}
+
+.landing__header {
+  position: absolute;
+  top: clamp(0.75rem, 2.5vh, 1.5rem);
+  left: 50%;
+  width: min(10rem, 33vw);
+  transform: translateX(-50%);
+}
+
+.landing__brand,
+.landing__brand img {
+  display: block;
+  width: 100%;
+}
+
+.landing__header {
+  z-index: 2;
+}
+
+.landing__brand img {
+  height: auto;
+}
+
+.landing__content {
+  display: flex;
+  width: min(37.5rem, 100%);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.landing__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 0.8rem;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.landing__title span:first-child {
+  font-family: "Clash Display", Inter, "Helvetica Neue", Arial, sans-serif;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: 0.035em;
+}
+
+.landing__title span:last-child {
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+}
+
+.landing__button {
+  display: grid;
+  width: 100%;
+  min-height: 3.75rem;
+  place-items: center;
+  padding: 0 1rem;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.landing__action {
+  position: relative;
+  width: min(22.5rem, 100%);
+  min-height: 3.75rem;
+}
+
+.landing__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 300ms ease, transform 300ms ease, visibility 0s linear 300ms;
+}
+
+.landing__progress {
+  position: relative;
+  display: block;
+  width: min(16rem, 82%);
+  height: 1px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 28%);
+}
+
+.landing__progress span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 28%;
+  background: #fff;
+  transform: translateX(-110%);
+}
+
+.has-loader .landing__loading {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 300ms ease, transform 300ms ease, visibility 0s;
+}
+
+.has-loader .landing__progress span {
+  animation: landing-progress 1.85s cubic-bezier(0.65, 0.05, 0.36, 1) forwards;
+}
+
+.has-loader .landing__button {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 320ms ease, background-color 200ms ease, color 200ms ease, visibility 0s linear 320ms;
+}
+
+.has-loader.is-ready .landing__loading {
+  transform: translateY(-0.25rem);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 300ms ease, transform 300ms ease, visibility 0s linear 300ms;
+}
+
+.has-loader.is-ready .landing__button {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 320ms ease, background-color 200ms ease, color 200ms ease;
+}
+
+@keyframes landing-progress {
+  to { transform: translateX(360%); }
+}
+
+.landing__button:hover,
+.landing__button:focus-visible {
+  background: #fff;
+  color: #013624;
+}
+
+.landing__button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.experience[hidden] {
+  display: none;
+}
+
+.experience {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  background: #e8e0d8;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.experience__content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.experience__image {
+  position: relative;
+  width: min(35vw, 15rem);
+  aspect-ratio: 0.74;
+  overflow: hidden;
+  transform: scale(1.04);
+  transition: transform 1.2s cubic-bezier(0.2, 0.65, 0.2, 1);
+}
+
+.experience__backdrop {
+  position: absolute;
+  inset: -2rem;
+  overflow: hidden;
+  background: #e8e0d8;
+}
+
+.experience__backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(30px) saturate(0.55) brightness(1.2);
+  opacity: 0.25;
+  transform: scale(1.08);
+}
+
+.experience__image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+}
+
+.is-wiping .landing__content {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.is-entered .landing__content {
+  display: none;
+}
+
+.is-wiping .experience {
+  opacity: 1;
+}
+
+.transition-curtain[hidden] {
+  display: none;
+}
+
+.transition-curtain {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  background: #013624;
+  pointer-events: none;
+  transform: translateX(0);
+}
+
+.is-wiping .transition-curtain {
+  transform: translateX(-100%);
+  transition: transform 1000ms cubic-bezier(0.72, 0, 0.28, 1);
+}
+
+.is-wiping .experience__image img {
+  transform: none;
+}
+
+.is-wiping .experience__image {
+  transform: scale(1);
+}
+
+.is-entered .landing__brand img {
+  filter: brightness(0);
+  transition: filter 600ms ease;
+}
+
+.experience__title {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.25rem 0 0;
+  color: #fff;
+  font-family: "Clash Display", Inter, "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  line-height: 1.18;
+  text-align: center;
+  text-shadow: 0 2px 16px rgb(0 0 0 / 50%);
+  text-transform: uppercase;
+}
+
+.experience__scroll {
+  position: absolute;
+  z-index: 1;
+  bottom: 3.4rem;
+  left: 50%;
+  margin: 0;
+  color: #fff;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 65%);
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
+
+.experience__scroll-mark {
+  position: absolute;
+  z-index: 1;
+  bottom: 2.45rem;
+  left: 50%;
+  width: 28px;
+  height: 1px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 55%);
+  transform: translateX(-50%) scaleX(0.3);
+  transform-origin: left center;
+  animation: scroll-mark 1.4s ease-in-out infinite;
+}
+
+@keyframes scroll-mark {
+  50% { opacity: 0.55; transform: translateX(-50%) scaleX(1); }
+}
+
+@media (max-width: 600px) {
+  .landing {
+    padding: 7.5rem 1.25rem 2.5rem;
+  }
+
+  .landing__header {
+    width: min(9rem, 38vw);
+  }
+
+  .landing__title {
+    margin-bottom: 0.8rem;
+  }
+
+  .landing__button {
+    min-height: 3.375rem;
+    font-size: 0.875rem;
+  }
+
+  .landing__action {
+    min-height: 3.375rem;
+  }
+
+  .experience__image {
+    width: min(72vw, 15rem);
+  }
+
+  .experience__title {
+    font-size: 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* The Start Experience click explicitly opts into the recorded wipe. */
+  .is-wiping .transition-curtain {
+    transition-duration: 1000ms !important;
+  }
+
+  .is-wiping .experience {
+    transition-duration: 400ms !important;
+  }
+
+  .is-wiping .experience__image {
+    transition-duration: 1200ms !important;
+  }
+}
